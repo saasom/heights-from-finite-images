@@ -1,0 +1,20 @@
+{
+  "challenge_module": "FiniteImagesChallenge",
+  "solution_module": "FiniteImagesSolution",
+  "theorem_names": [
+    "FiniteImages.dvr_maximum_image",
+    "FiniteImages.integer_maximum_image",
+    "FiniteImages.multiplication_duality",
+    "FiniteImages.browkin_brzezinski_critical_slope_unbounded",
+    "FiniteImages.browkin_brzezinski_general_lower",
+    "FiniteImages.five_section_three_puncture_bound",
+    "FiniteImages.no_degree_six_three_puncture_circuit",
+    "FiniteImages.exchange_splitting",
+    "FiniteImages.grid_avoidance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

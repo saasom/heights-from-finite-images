@@ -1,0 +1,129 @@
+version: "v0.4"
+result_origin: original
+
+project:
+  name: "Heights from finite images"
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+  description: >-
+    We study finite images and sharp lower bounds for the height of a zero sum.
+    For two finite modules over a discrete valuation ring with residue field
+    of size Q, write c and t for their descending cyclic lengths, padded with
+    zeros. The maximum cardinality of the image of a linear map between them
+    is Q raised to the sum of the coordinatewise minima. We prove attainment
+    and the corresponding product formula for integer modules by the Chinese
+    remainder theorem. For every n ≥ 3 we construct primitive integer n-tuples
+    with sum zero, nonzero entries and no proper nonempty zero subsum.
+    Writing H for log maximum absolute entry and P for log radical of the
+    absolute product, the difference H − (2n − 5)P is unbounded above.
+    For every η > 0 this gives arbitrarily large H with H > (2n − 5 − η)P.
+    Further results establish multiplication duality over arbitrary fields,
+    direct decomposition along rational row exchanges, invariance of the
+    normalized image, and finite-grid avoidance. For five rows of orders
+    with at most three punctures, the stated slot bounds imply d ≤ 5χ.
+    A separate characteristic-zero certificate excludes every full-support
+    relation in the degree-six three-point configuration.
+
+classification:
+  arxiv: ["math.NT", "math.AC"]
+  msc2020: ["11D75", "13C12", "15A03"]
+
+sources:
+  - title: "Heights from finite images"
+    type: original-proof
+    relationship: other
+    authors: ["Sigurd Høystad"]
+    note: >-
+      This unified Lean development presents the finite-module extremum,
+      the arithmetic construction with its endpoint defect, and the
+      accompanying linear and combinatorial arguments. Originality refers
+      to the unified development. No priority claim is made for individual
+      statements or constructions.
+  - title: "Heights from finite images, Part V manuscript"
+    type: other
+    relationship: other
+    authors: ["Sigurd Høystad"]
+    location: "Pages 2–5, 8, 12–13 and 15–16"
+    note: >-
+      The author's working manuscript supplies the framework. Research notes
+      on the five-section order count and the general Lucas recurrence extend
+      the examples. The multiplication and degree-six proofs incorporate
+      earlier Lean prototypes from the same project.
+  - title: "Some remarks on the abc-conjecture"
+    authors: ["J. Browkin", "J. Brzeziński"]
+    type: paper
+    relationship: background
+    id: "Mathematics of Computation 62 (206), 1994, 931–939"
+    location: "Theorem 1"
+    note: "The classical lower bound 2n − 5 for the n-conjecture."
+  - title: "Generalization of the ABC-conjecture"
+    authors: ["Nils Bruin"]
+    type: other
+    relationship: background
+    id: "https://www.cecm.sfu.ca/~nbruin/scriptie.pdf"
+    location: "Master's thesis, Leiden University, 1995, Chapters 6–8"
+    note: "Background on function-field analogues and the three-point problem."
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Gemini Neon and GPT-6.3 Astra (via ChatGPT and OpenAI Codex) assisted with
+    mathematical exploration, Lean proofs, documentation and verification.
+
+status:
+  scope: >-
+    All nine challenge theorems are proved independently of the challenge
+    module. The geometry enters through explicit order hypotheses. This
+    development does not prove the arithmetic upper conjecture, the short
+    tangent theorem or the full height comparison between (I) and (H).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FiniteImages.dvr_maximum_image"
+      file: "FiniteImages/Local.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FiniteImages.integer_maximum_image"
+      file: "FiniteImages/Integer.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FiniteImages.multiplication_duality"
+      file: "FiniteImages/Multiplication.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FiniteImages.browkin_brzezinski_critical_slope_unbounded"
+      file: "FiniteImages/Lower.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FiniteImages.browkin_brzezinski_general_lower"
+      file: "FiniteImages/Lower.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FiniteImages.five_section_three_puncture_bound"
+      file: "FiniteImages/Slots.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FiniteImages.no_degree_six_three_puncture_circuit"
+      file: "FiniteImages/Six.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FiniteImages.exchange_splitting"
+      file: "FiniteImages/Exchange.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FiniteImages.grid_avoidance"
+      file: "FiniteImages/Exchange.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local review of statements, provenance and mechanical checks.
+    No human peer review or exhaustive literature search is claimed.
